@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const pages = [
   { path: '/', photos: 3, sections: 5 },
-  { path: '/play', photos: 6, sections: 8 },
+  { path: '/play', photos: 4, sections: 8 },
   { path: '/club', photos: 6, sections: 8 },
   { path: '/demo', photos: 2, sections: 2 },
 ];
