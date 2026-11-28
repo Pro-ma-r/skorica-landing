@@ -7,7 +7,7 @@
 | Naslovnica, Club | Pregled dokumenata uz laptop · SHVETS production | [Pexels](https://www.pexels.com/photo/a-person-holding-documents-7545311/) |
 | Club, uvod | Pregled računa i dokumenata uz laptop · kaboompics | [Pexels](https://www.pexels.com/photo/a-woman-working-at-the-office-5900130/) |
 | Naslovnica, Play | Nogometna sutkinja u Wrocławu · SHOX ART | [Pexels](https://www.pexels.com/photo/football-referee-at-city-stadium-in-wroclaw-37546697/) |
-| Play, uvod | Bilješke uz teren tijekom utakmice · Victor Chijioke | [Pexels](https://www.pexels.com/photo/coach-taking-notes-during-game-19859800/) |
+| Play, uvod | Igrači na terenu i bilješke uz aut-liniju | Ilustracija generirana umjetnom inteligencijom za Skoricu. |
 | Odabir demoa, Club | Obrazac i laptop · Kampus Production | [Pexels](https://www.pexels.com/photo/woman-writing-on-a-document-8036881/) |
 
 Sve fotografije s Pexelsa koriste [Pexels License](https://www.pexels.com/license/). Kadar je prilagođen pojedinom prikazu, a izvornici posluženi kao WebP u dvije širine. Kad izvor ne navodi lokaciju, fotografija se koristi kao neutralan primjer sportskog okruženja. Atribucije, izvor i izmjene nalaze se na javnoj stranici `/izvori-fotografija`, dostupnoj iz podnožja. Fotografije sa ShareAlike licencom zadržavaju pripadajuće uvjete u prilagođenom formatu.
