@@ -7,7 +7,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "^/(play|club|demo)/?$",
+      "src": "^/(play|club|demo|izvori-fotografija)/?$",
       "dest": "/$1.html",
       "caseSensitive": true,
       "methods": [
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "src": "^/((?!(?:account|admin|api|assets|auth|backup-information|brand|change-password|club|cookies|demo|favicon|fonts|forgot-password|icons|index|information|install|invite|liga|login|manifest|natjecanje|privacy|public|play|pwa|register|reset-password|robots|sitemap|styles|support|sw|turnir|usage|version|www)(?:/|$))(?=[a-z0-9-]{2,80}/)[a-z0-9]+(?:-[a-z0-9]+)*)/((?=[a-z0-9-]{1,80}/?$)[a-z0-9]+(?:-[a-z0-9]+)*)/?$",
+      "src": "^/((?!(?:account|admin|api|assets|auth|backup-information|brand|change-password|club|cookies|demo|favicon|fonts|forgot-password|icons|index|information|install|invite|izvori-fotografija|liga|login|manifest|natjecanje|privacy|public|play|pwa|register|reset-password|robots|sitemap|styles|support|sw|turnir|usage|version|www)(?:/|$))(?=[a-z0-9-]{2,80}/)[a-z0-9]+(?:-[a-z0-9]+)*)/((?=[a-z0-9-]{1,80}/?$)[a-z0-9]+(?:-[a-z0-9]+)*)/?$",
       "status": 307,
       "headers": {
         "Location": "https://app.skorica.com/$1/$2",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "src": "^/((?!(?:account|admin|api|assets|auth|backup-information|brand|change-password|club|cookies|demo|favicon|fonts|forgot-password|icons|index|information|install|invite|liga|login|manifest|natjecanje|privacy|public|play|pwa|register|reset-password|robots|sitemap|styles|support|sw|turnir|usage|version|www)(?:/|$))(?=[a-z0-9-]{2,80}/?$)[a-z0-9]+(?:-[a-z0-9]+)*)/?$",
+      "src": "^/((?!(?:account|admin|api|assets|auth|backup-information|brand|change-password|club|cookies|demo|favicon|fonts|forgot-password|icons|index|information|install|invite|izvori-fotografija|liga|login|manifest|natjecanje|privacy|public|play|pwa|register|reset-password|robots|sitemap|styles|support|sw|turnir|usage|version|www)(?:/|$))(?=[a-z0-9-]{2,80}/?$)[a-z0-9]+(?:-[a-z0-9]+)*)/?$",
       "status": 307,
       "headers": {
         "Location": "https://app.skorica.com/$1",

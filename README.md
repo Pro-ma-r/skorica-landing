@@ -8,6 +8,7 @@ Marketinške stranice krovnog brenda na [skorica.com](https://skorica.com).
 | `/play` | Dostupni sustav za lige i turnire |
 | `/club` | Planirani digitalni ured sportskog kluba |
 | `/demo` | Odabir demoa, uz aktivan ulaz u Play demo |
+| `/izvori-fotografija` | Autori, izvori, licence i izmjene fotografija |
 | `/support.html`, `/usage.html`, `/privacy.html`, `/cookies.html` | Izvorni informacijski dokumenti |
 
 Play demo je na [app.skorica.com/demo](https://app.skorica.com/demo), a prijava je na [app.skorica.com/login](https://app.skorica.com/login). Domenski plan za Club predviđa `club.skorica.com` nakon javne objave. Pristup produkcijskoj aplikaciji Play dogovara se s Promarom na [info@promar.hr](mailto:info@promar.hr).

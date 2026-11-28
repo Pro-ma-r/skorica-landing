@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/', photos: 8, sections: 6 },
-  { path: '/play', photos: 13, sections: 7 },
-  { path: '/club', photos: 9, sections: 8 },
+  { path: '/', photos: 5, sections: 6 },
+  { path: '/play', photos: 10, sections: 7 },
+  { path: '/club', photos: 4, sections: 8 },
   { path: '/demo', photos: 2, sections: 2 },
 ];
 const demo = 'https://app.skorica.com/demo';
@@ -86,7 +86,7 @@ test('navigation, accessibility and demo links distinguish the two products', as
 });
 
 test('HTTP redirects are temporary and new routes are local', async ({ request }) => {
-  for (const path of ['/play', '/club', '/demo', '/play/', '/club/', '/demo/']) {
+  for (const path of ['/play', '/club', '/demo', '/play/', '/club/', '/demo/', '/izvori-fotografija', '/izvori-fotografija/']) {
     expect((await request.get(path, {maxRedirects:0})).status()).toBe(200);
   }
   for (const path of ['/panadic','/panadic/2026-2027','/druga-liga']) {
@@ -106,11 +106,23 @@ test('photos are unique, Play uses authentic captures and Club status is consist
       expect(photoUrls.has(src), src).toBe(false);
       photoUrls.add(src);
     }
+    await expect(page.locator('header .site-logo img')).toHaveAttribute('src', '/assets/skorica-logo-white.svg');
+    await expect(page.locator('main > section').first()).toHaveClass(/marketing-intro/);
+    await expect(page.locator('footer a[href="/izvori-fotografija"]')).toHaveCount(1);
+    await expect(page.locator('main .editorial-photo figcaption')).toHaveCount(0);
     const copy = await page.locator('main').innerText();
+    expect(copy).not.toMatch(/Digitalna rješenja za sport|Planirane utakmice/);
+    if (path === '/') {
+      await expect(page.locator('#reference [data-screen="home-panadic"]')).toHaveCount(1);
+      await expect(page.locator('#reference a[href="https://skorica.com/panadic"]')).toHaveCount(1);
+    }
     expect(copy).not.toMatch(/SaaS|kaos|planirano je|planirane su|buduća izravna/i);
     expect(copy).not.toContain('{{club');
     if (path === '/club') {
-      await expect(page.getByText('Dolazi uskoro – upoznajte mogućnosti sustava Skorica Club koji je trenutačno u razvoju.', { exact: true })).toBeVisible();
+      await expect(page.locator('.club-hero .status-pill')).toHaveText('Dolazi uskoro');
+      await expect(page.locator('.club-hero img')).toHaveCount(1);
+      await expect(page.locator('#klupska-stranica .club-concept-pair img')).toHaveCount(2);
+      await expect(page.getByText('U nastavku su predviđene mogućnosti proizvoda koji je trenutačno u razvoju.', { exact: true })).toBeVisible();
     }
     if (path === '/play') {
       await expect(page.locator('[data-screen]')).toHaveCount(9);
@@ -118,5 +130,9 @@ test('photos are unique, Play uses authentic captures and Club status is consist
       await expect(page.locator('.mobile-shot img')).toHaveCount(1);
     }
   }
-  expect(photoUrls.size).toBe(23);
+  expect(photoUrls.size).toBe(8);
+  await page.locator('footer a[href="/izvori-fotografija"]').click();
+  await expect(page).toHaveURL('/izvori-fotografija');
+  await expect(page.locator('#planica')).toContainText('CC BY-SA 4.0');
+  await expect(page.locator('#podturen')).toContainText('CC0 1.0');
 });

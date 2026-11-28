@@ -33,7 +33,7 @@ test('stable public identities and editions retain their app path', () => {
 });
 
 test('product and demo pages resolve locally with and without trailing slash', () => {
-  for (const name of ['play', 'club', 'demo']) {
+  for (const name of ['play', 'club', 'demo', 'izvori-fotografija']) {
     const expected = { type: 'file', path: `/${name}.html` };
     assert.deepEqual(resolve(`/${name}`), expected);
     assert.deepEqual(resolve(`/${name}/`), expected);
