@@ -9,7 +9,6 @@
               Cjeloviti digitalni ured sportskog kluba.
             </h1>
             <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">Vodite članstvo, uplate, treninge, dokumentaciju i komunikaciju s roditeljima na jednom mjestu.</p>
-            <p class="club-intro text-light-on-surface-variant">{{clubIntro}}</p>
           </div>
 
           
@@ -45,36 +44,10 @@
 
       <!-- 3. MODUL 2: ČLANARINE I NAPLATA (HUB3 + BANKOVNI IZVODI) -->
       <section class="py-section-lg bg-light-surface-container-low border-y border-light-outline-variant stitch-section" id="clanarine">
-        <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center section-shell">
-          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-
-            <!-- Stitch koncept: HUB3 i bankovni izvodi -->
-            <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
-                <span class="font-label text-label-sm text-skorica-club-deep">Koncept sučelja · uparivanje uplata</span>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant">HUB3 · 2D barkod</span>
-              </div>
-              <div class="grid grid-cols-3 gap-gutter-sm pt-1">
-                <div class="p-gutter-sm rounded bg-light-surface-container-low">
-                  <p class="font-label text-label-sm text-light-on-surface-variant">Zaduženja</p>
-                  <p class="font-title text-title-md text-light-on-surface">Automatski</p>
-                </div>
-                <div class="p-gutter-sm rounded bg-light-surface-container-low">
-                  <p class="font-label text-label-sm text-light-on-surface-variant">Uparivanje</p>
-                  <p class="font-title text-title-md text-skorica-club-deep">Izvod banke</p>
-                </div>
-                <div class="p-gutter-sm rounded bg-light-surface-container-low">
-                  <p class="font-label text-label-sm text-light-on-surface-variant">Popusti</p>
-                  <p class="font-title text-title-md text-light-on-surface">Obiteljski</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span class="font-label text-label-lg text-skorica-club-deep">Članarine i naplata</span>
+        <div class="site-shell membership-section">
+          <div class="membership-copy flex flex-col gap-gutter-md">
             <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
-              Automatska mjesečna zaduženja, HUB3 barkodovi i uparivanje bankovnih izvoda.
+              Članarine, uplatnice i bankovni izvodi
             </h2>
             <p class="font-body text-body-md text-light-on-surface-variant">Automatsko generiranje mjesečnih zaduženja za članarine i izrada HUB3 uplatnica s 2D barkodom. Uvoz bankovnih izvoda i uparivanje uplata olakšavaju pregled dugovanja, preplata i podsjetnika.</p>
             <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-md text-light-on-surface">
@@ -88,6 +61,35 @@
               <div class="p-gutter-sm rounded bg-light-surface border border-light-outline-variant">Posebna zaduženja i podsjetnici</div>
             </div>
           </div>
+          <figure class="membership-example">
+            <figcaption class="text-label-sm text-light-on-surface-variant">Ogledni podaci i nevažeći barkod za prikaz.</figcaption>
+            <div class="membership-flow">
+              <article class="payment-slip">
+                <h3 class="font-title text-title-md">HUB3 uplatnica</h3>
+                <dl>
+                  <div><dt>Primatelj</dt><dd>Ogledni sportski klub</dd></div>
+                  <div><dt>IBAN</dt><dd>HR•• •••• •••• •••• •••• •</dd></div>
+                  <div><dt>Opis plaćanja</dt><dd>Članarina za studeni</dd></div>
+                  <div><dt>Iznos</dt><dd>30,00 EUR</dd></div>
+                  <div><dt>Poziv na broj</dt><dd>2026-001</dd></div>
+                </dl>
+                <div class="sample-barcode" aria-label="Ilustracija nevažećeg 2D barkoda" role="img"></div>
+              </article>
+              <article class="statement-example">
+                <h3 class="font-title text-title-md">Bankovni izvod</h3>
+                <p class="text-label-sm text-light-on-surface-variant">Izvod 18 · 26. 11. 2026.</p>
+                <dl class="statement-rows">
+                  <div><dt>Poziv 2026-001</dt><dd>30,00 €</dd></div>
+                  <div><dt>Bez poziva na broj</dt><dd>20,00 €</dd></div>
+                </dl>
+                <h4 class="font-title">Uparivanje s članarinama</h4>
+                <ul class="match-results" role="list">
+                  <li><strong>Automatski upareno</strong><span>Članarina 001 · studeni zatvoren</span></li>
+                  <li><strong>Za pregled</strong><span>Uplata bez poziva na broj</span></li>
+                </ul>
+              </article>
+            </div>
+          </figure>
         </div>
       </section>
 
@@ -113,8 +115,7 @@
         <div class="lg:col-span-6">
             <figure class="product-shot">
               <figcaption><strong>Financije i klupski izvještaj</strong><span>Koncept sučelja</span></figcaption>
-              <a href="/assets/sport/club-financije-koncept.webp" aria-label="Otvori prikaz: Financije i klupski izvještaj"><img src="/assets/sport/club-financije-koncept.webp" width="1160" height="745" alt="Stitch koncept klupskih financija s pregledom prihoda, rashoda i transakcija" loading="lazy" decoding="async"></a>
-              <div class="shot-meta"><a href="/assets/sport/club-financije-koncept.webp" aria-label="Povećaj prikaz: Financije i klupski izvještaj">Povećaj snimku ↗</a></div>
+              <img src="/assets/sport/club-financije-koncept.webp" width="1160" height="745" alt="Stitch koncept klupskih financija s pregledom prihoda, rashoda i transakcija" loading="lazy" decoding="async">
             </figure>
           </div>
         </div>
@@ -214,13 +215,11 @@
           <div class="lg:col-span-12 club-concept-pair" aria-label="Koncept klupske web stranice">
             <figure class="product-shot">
               <figcaption><strong>Klupska stranica na računalu</strong><span>Koncept sučelja</span></figcaption>
-              <a href="/assets/sport/club-web-racunalo.webp" aria-label="Otvori prikaz: Klupska stranica na računalu"><img src="/assets/sport/club-web-racunalo.webp" width="1200" height="720" alt="Stitch koncept javne stranice oglednog kluba s najavom utakmice i rezultatima" loading="lazy" decoding="async"></a>
-              <div class="shot-meta"><a href="/assets/sport/club-web-racunalo.webp" aria-label="Povećaj prikaz: Klupska stranica na računalu">Povećaj snimku ↗</a></div>
+              <img src="/assets/sport/club-web-racunalo.webp" width="1200" height="720" alt="Stitch koncept javne stranice oglednog kluba s najavom utakmice i rezultatima" loading="lazy" decoding="async">
             </figure>
             <figure class="product-shot club-concept-phone">
               <figcaption><strong>Klupska stranica na mobitelu</strong><span>Koncept sučelja</span></figcaption>
-              <a class="phone-frame" href="/assets/sport/club-web-mobitel.webp" aria-label="Otvori prikaz: Klupska stranica na mobitelu"><img src="/assets/sport/club-web-mobitel.webp" width="400" height="675" alt="Mobilni Stitch koncept javne stranice oglednog kluba s najavom utakmice i rezultatima" loading="lazy" decoding="async"></a>
-              <div class="shot-meta"><a href="/assets/sport/club-web-mobitel.webp" aria-label="Povećaj prikaz: Klupska stranica na mobitelu">Povećaj snimku ↗</a></div>
+              <div class="phone-frame"><img src="/assets/sport/club-web-mobitel.webp" width="400" height="675" alt="Mobilni Stitch koncept javne stranice oglednog kluba s najavom utakmice i rezultatima" loading="lazy" decoding="async"></div>
             </figure>
           </div>
         </div>

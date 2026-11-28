@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/', photos: 5, sections: 6 },
-  { path: '/play', photos: 10, sections: 7 },
+  { path: '/', photos: 3, sections: 5 },
+  { path: '/play', photos: 4, sections: 8 },
   { path: '/club', photos: 4, sections: 8 },
   { path: '/demo', photos: 2, sections: 2 },
 ];
@@ -16,7 +16,7 @@ for (const {path, photos, sections} of pages) {
     const allowed = new URL('http://127.0.0.1:4310').origin;
     const requested = new Set();
     page.on('request', r => requested.add(new URL(r.url()).origin));
-    for (const width of [320, 390, 768, 1024, 1440]) {
+    for (const width of [320, 390, 768, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       expect((await page.goto(path))?.status()).toBe(200);
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
@@ -101,7 +101,7 @@ test('photos are unique, Play uses authentic captures and Club status is consist
   const photoUrls = new Set();
   for (const { path } of pages) {
     await page.goto(path);
-    const photos = await page.locator('main .editorial-photo img').evaluateAll(images => images.map(image => image.getAttribute('src')));
+    const photos = await page.locator('main :is(.editorial-photo, .home-product-photo) img').evaluateAll(images => images.map(image => image.getAttribute('src')));
     for (const src of photos) {
       expect(photoUrls.has(src), src).toBe(false);
       photoUrls.add(src);
@@ -111,9 +111,11 @@ test('photos are unique, Play uses authentic captures and Club status is consist
     await expect(page.locator('footer a[href="/izvori-fotografija"]')).toHaveCount(1);
     await expect(page.locator('main .editorial-photo figcaption')).toHaveCount(0);
     const copy = await page.locator('main').innerText();
-    expect(copy).not.toMatch(/Digitalna rješenja za sport|Planirane utakmice/);
+    expect(copy).not.toMatch(/Digitalna rješenja za sport|Planirane utakmice|Panadić|Povećaj snimku|predviđene mogućnosti proizvoda/);
+    await expect(page.locator('main a[href$=".webp"]')).toHaveCount(0);
     if (path === '/') {
-      await expect(page.locator('#reference [data-screen="home-panadic"]')).toHaveCount(1);
+      await expect(page.locator('#reference img')).toHaveCount(0);
+      await expect(page.locator('.compact-benefit img')).toHaveCount(0);
       await expect(page.locator('#reference a[href="https://skorica.com/panadic"]')).toHaveCount(1);
     }
     expect(copy).not.toMatch(/SaaS|kaos|planirano je|planirane su|buduća izravna/i);
@@ -122,17 +124,49 @@ test('photos are unique, Play uses authentic captures and Club status is consist
       await expect(page.locator('.club-hero .status-pill')).toHaveText('Dolazi uskoro');
       await expect(page.locator('.club-hero img')).toHaveCount(1);
       await expect(page.locator('#klupska-stranica .club-concept-pair img')).toHaveCount(2);
-      await expect(page.getByText('U nastavku su predviđene mogućnosti proizvoda koji je trenutačno u razvoju.', { exact: true })).toBeVisible();
+      await expect(page.locator('.membership-flow')).toContainText('Uparivanje s članarinama');
+      await expect(page.locator('.membership-flow')).toContainText('HUB3 uplatnica');
     }
     if (path === '/play') {
-      await expect(page.locator('[data-screen]')).toHaveCount(9);
-      await expect(page.locator('.reference-gallery [data-screen]')).toHaveCount(3);
-      await expect(page.locator('.mobile-shot img')).toHaveCount(1);
+      await expect(page.locator('#liga-nsvg img')).toHaveCount(1);
+      await expect(page.locator('#faq details')).toHaveCount(4);
+      await expect(page.locator('#kako-radi li')).toHaveCount(4);
     }
   }
-  expect(photoUrls.size).toBe(8);
+  expect(photoUrls.size).toBe(7);
   await page.locator('footer a[href="/izvori-fotografija"]').click();
   await expect(page).toHaveURL('/izvori-fotografija');
-  await expect(page.locator('#planica')).toContainText('CC BY-SA 4.0');
+  await expect(page.locator('#hvar')).toContainText('CC BY-SA 3.0');
   await expect(page.locator('#podturen')).toContainText('CC0 1.0');
+});
+
+test('product cards align and league totals use three equally wide columns', async ({ page }) => {
+  for (const width of [390, 768, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator('.home-product');
+    const frames = await cards.evaluateAll(elements => elements.map(element => {
+      const { x, y, width } = element.getBoundingClientRect();
+      return [x, y, width, ...Array.from(element.children).flatMap(child => {
+        const rect = child.getBoundingClientRect();
+        return [rect.y, rect.width, rect.height];
+      })];
+    }));
+    expect(frames).toHaveLength(2);
+    expect(Math.abs(frames[0][2] - frames[1][2])).toBeLessThan(1);
+    if (width === 390) {
+      expect(frames[1][1]).toBeGreaterThan(frames[0][1]);
+    } else {
+      for (let index = 3; index < frames[0].length; index += 1) {
+        expect(Math.abs(frames[0][index] - frames[1][index])).toBeLessThan(1);
+      }
+    }
+    for (const route of ['/', '/play']) {
+      await page.goto(route);
+      const widths = await page.locator('.reference-numbers > div').evaluateAll(elements => elements.map(element => element.getBoundingClientRect().width));
+      expect(widths).toHaveLength(3);
+      expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1);
+    }
+  }
 });

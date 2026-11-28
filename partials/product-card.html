@@ -1,0 +1,16 @@
+<article class="home-product" data-product="{{key}}">
+  <header class="home-product-head">
+    <h3 class="font-headline text-headline-md">{{name}}</h3>
+    <span class="home-product-status">{{status}}</span>
+  </header>
+  <figure class="home-product-photo" data-photo="{{photo}}" style="--media-focus:{{focus}}">
+    <img src="/assets/sport/{{asset}}-640.webp" srcset="/assets/sport/{{asset}}-640.webp 640w, /assets/sport/{{asset}}-1280.webp 1280w" sizes="(min-width: 1280px) 560px, (min-width: 768px) 44vw, calc(100vw - 76px)" width="1280" height="{{height}}" loading="lazy" decoding="async" alt="{{alt}}">
+  </figure>
+  <p class="home-product-title font-title text-title-lg">{{title}}</p>
+  <p class="home-product-description text-body-md text-light-on-surface-variant">{{description}}</p>
+  <ul class="home-product-features" role="list">{{features}}</ul>
+  <div class="home-product-actions">
+    <a href="/{{key}}" class="demo-button">{{action}}</a>
+    {{demo}}
+  </div>
+</article>

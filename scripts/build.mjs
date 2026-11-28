@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 
 const origin = 'https://skorica.com';
 const status = JSON.parse(await readFile('content/club-status.json', 'utf8'));
+const homeProducts = JSON.parse(await readFile('content/home-products.json', 'utf8'));
 const escapeHtml = text => text.replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
@@ -23,7 +24,20 @@ const navigation = current => [
   ['/#reference', 'Reference'], ['/#kontakt', 'Kontakt'],
 ].map(([href, name]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${name}</a>`).join('\n');
 
-const [header, footer, information] = await Promise.all(['header', 'footer', 'information'].map(name => read(`partials/${name}.html`)));
+const [header, footer, information, productCard, leagueStats] = await Promise.all(
+  ['header', 'footer', 'information', 'product-card', 'league-stats'].map(name => read(`partials/${name}.html`)),
+);
+const productCards = homeProducts.map(product => {
+  const fields = {
+    ...product,
+    status: product.status ?? status.label,
+    features: product.features.map(feature => `<li>${escapeHtml(feature)}</li>`).join(''),
+    demo: product.key === 'play' ? '<a class="inline-link" href="/demo">Isprobaj besplatni demo</a>' : '',
+  };
+  return productCard.replace(/{{(\w+)}}/g, (_, field) => {
+    return ['features', 'demo'].includes(field) ? fields[field] : escapeHtml(fields[field]);
+  });
+}).join('\n');
 await mkdir('dist', { recursive: true });
 for (const file of files) await cp(file, `dist/${file}`);
 await cp('assets', 'dist/assets', { recursive: true });
@@ -33,7 +47,8 @@ for (const { file, template, route, title, summary, photo } of pages) {
   const url = origin + route;
   const page = (await read(`pages/${template}.html`))
     .replaceAll('{{clubStatus}}', () => escapeHtml(status.label))
-    .replaceAll('{{clubIntro}}', () => escapeHtml(status.introduction));
+    .replaceAll('{{leagueStats}}', () => leagueStats)
+    .replaceAll('{{productCards}}', () => productCards);
   const description = escapeHtml(template === 'club' ? `${summary} ${status.searchStatus}` : summary);
   await writeFile(`dist/${file}.html`, `<!DOCTYPE html>
 <html lang="hr">
