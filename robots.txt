@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skorica.com/sitemap.xml

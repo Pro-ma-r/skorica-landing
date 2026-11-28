@@ -1,34 +1,33 @@
-# Skorica landing
+# Skorica
 
-Javna marketinška stranica za Skoricu.
+Marketinške stranice krovnog brenda na [skorica.com](https://skorica.com).
 
-- produkcijska domena: `https://skorica.com`
-- aplikacija: `https://app.skorica.com`
-- prijava: `https://app.skorica.com/login`
-- registracija: `https://app.skorica.com/register`
+| Ruta | Sadržaj |
+|---|---|
+| `/` | Skorica Play i Skorica Club, referenca i kontakt |
+| `/play` | Dostupni sustav za lige i turnire |
+| `/club` | Planirani digitalni ured sportskog kluba |
+| `/demo` | Odabir demoa, uz aktivan ulaz u Play demo |
+| `/support.html`, `/usage.html`, `/privacy.html`, `/cookies.html` | Izvorni informacijski dokumenti |
 
-Landing je namjerno odvojen od repozitorija `skorica-app`.
+Play demo je na [app.skorica.com/demo](https://app.skorica.com/demo), a prijava je na [app.skorica.com/login](https://app.skorica.com/login). Domenski plan za Club predviđa `club.skorica.com` nakon javne objave. Pristup produkcijskoj aplikaciji Play dogovara se s Promarom na [info@promar.hr](mailto:info@promar.hr).
 
-Kontakt je Promar, agencija za promidžbu, info@promar.hr. Pristup aplikaciji
-dogovara se osobno, uz pozivnicu i ručnu aktivaciju.
+## Razvoj
 
-Informacijske poveznice u footeru otvaraju native dialog na vrhu ekrana i
-svaki put vraćaju tekst na početak. Pozadina se zamagli i zaključava;
-zatvaranje vraća fokus. Kopiranje je ograničeno standardnim browser
-događajima i CSS-om, a izvorni sadržaj i snimke nisu zaštićeni od pristupa.
-Četiri HTML stranice ostaju dostupne i bez JavaScripta.
+```sh
+npm ci
+npm run build
+node scripts/serve.mjs
+```
 
-Kanonski tekstovi nalaze se u četiri samostalna HTML dokumenta ovog repozitorija. Nakon njihove izmjene pokrenite `node scripts/sync-information.mjs` za usklađenje modalnih kopija u index.html. Povijest izvornog preuzimanja ostaje u docs/information-source.json. Generator više ne ovisi o skorica-app repozitoriju ni njegovim bibliotekama. Landing nema nove runtime ovisnosti.
+Lokalni pregled je na `http://127.0.0.1:4310`. Gradnja sastavlja HTML iz `pages/` i zajedničkih dijelova u `partials/`, generira metapodatke i sitemap te kompilira Stitch dizajn u lokalni CSS. Poslužitelj za provjere čita isti raspored ruta iz `vercel.json`. Vercel poslužuje `dist/`.
 
-`npm ci`, `npx playwright install chromium`, `npm test` provjeravaju modal,
-kontakt, povratak na početak i širinu 320px na desktopu i mobitelu.
+```sh
+npm run test:routes
+npx playwright install chromium
+npm test
+```
 
-Sportski vizuali koriste lokalne WebP datoteke u širinama 1440px i 800px.
-Uvodna slika ima prioritet učitavanja, a slika organizatora učitava se kada
-joj se posjetitelj približi. Opis izvora i točne upute za generiranje nalaze
-se u docs/visual-assets.md. Fotografije su AI ilustracije, a prikaz lige
-koristi izmišljene primjere, bez podataka klijenata. Nema vanjskih fontova,
-udaljenih slika, dodatnih skripti za praćenje ni runtime ovisnosti.
+Osvježite modalne kopije pravnih dokumenata naredbom `node scripts/sync-information.mjs` nakon uređivanja samostalnih HTML dokumenata. Dokumenti su dostupni i bez JavaScripta.
 
-Testovi dodatno provjeravaju učitavanje svih slikovnih varijanti, veličinu
-datoteka, prikaz od 320px do 1440px, navigaciju tipkovnicom i ručni pristup.
+Popis izvora fotografija nalazi se u [docs/visual-assets.md](docs/visual-assets.md). Mapiranje sadržaja i tehničke bilješke su u [docs/platform-redesign.md](docs/platform-redesign.md).

@@ -1,53 +1,98 @@
 import { expect, test } from '@playwright/test';
 
-test('sports visuals load and the landing fits phone, tablet and desktop widths', async ({ page }) => {
-  for (const width of [320, 390, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    const response = await page.goto('/');
-    expect(response?.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-    const hero = page.locator('.hero-photo img');
-    await expect(hero).toBeVisible();
-    await expect.poll(() => hero.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
-    const organizers = page.locator('.organizer-photo img');
-    await organizers.scrollIntoViewIfNeeded();
-    await expect.poll(() => organizers.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const scene = await page.locator('.fixture-card').evaluate(element => ({ left: element.getBoundingClientRect().left, right: element.getBoundingClientRect().right }));
-    expect(scene.left).toBeGreaterThanOrEqual(0);
-    expect(scene.right).toBeLessThanOrEqual(width);
-    await expect(page.locator('a[href="https://app.skorica.com/register"]')).toHaveCount(0);
-  }
-  for (const file of ['matchday-hero.webp', 'matchday-hero-800.webp', 'competition-organizers.webp', 'competition-organizers-800.webp']) {
-    const response = await page.request.get(`/assets/${file}`);
-    expect(response.status()).toBe(200);
-    expect(response.headers()['content-type']).toBe('image/webp');
-    expect((await response.body()).length).toBeLessThan(250_000);
-  }
-});
+const pages = [
+  { path: '/', photos: 10, sections: 6 },
+  { path: '/play', photos: 11, sections: 7 },
+  { path: '/club', photos: 14, sections: 8 },
+  { path: '/demo', photos: 2, sections: 2 },
+];
+const demo = 'https://app.skorica.com/demo';
+const login = 'https://app.skorica.com/login';
 
-test('keyboard visitors can skip navigation and read how access is activated', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+for (const {path, photos, sections} of pages) {
+  test(`${path} renders all sections, images and local fonts across viewports`, async ({page}) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    const allowed = new URL('http://127.0.0.1:4310').origin;
+    const requested = new Set();
+    page.on('request', r => requested.add(new URL(r.url()).origin));
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect((await page.goto(path))?.status()).toBe(200);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+      await expect(page.locator('main > section')).toHaveCount(sections);
+      const layout = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(layout[0]).toBeLessThanOrEqual(layout[1]);
+    }
+    const images = page.locator('main img');
+    await expect(images).toHaveCount(photos);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0 && !!img.alt)).toBe(true);
+      const src = await image.evaluate(img => img.currentSrc);
+      expect(src).toMatch(/\.webp$/);
+    }
+    expect([...requested]).toEqual([allowed]);
+    expect(errors).toEqual([]);
+    for (const link of await page.locator('a[href^="/"]:not([href^="//"])').all()) {
+      const url = new URL(await link.getAttribute('href'), allowed);
+      const response = await page.request.get(url.pathname);
+      expect(response.status()).toBe(200);
+      if (url.hash) expect(await response.text()).toContain(`id="${url.hash.slice(1)}"`);
+    }
+    await expect(page.locator('head link[rel=canonical]')).toHaveAttribute('href', `https://skorica.com${path}`);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://skorica.com${path}`);
+    const openGraph = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect((await page.request.get(new URL(openGraph).pathname)).status()).toBe(200);
+    expect((await page.request.get('/sitemap.xml')).status()).toBe(200);
+  });
+}
+
+test('navigation, accessibility and demo links distinguish the two products', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.keyboard.press('Tab');
-  const skip = page.getByRole('link', { name: 'Preskoči na sadržaj' });
-  await expect(skip).toBeFocused();
-  await expect(skip).toBeInViewport();
+  await expect(page.getByRole('link', { name:'Preskoči na sadržaj' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  const question = page.locator('summary').filter({ hasText: 'Kako dobiti pristup Skorici?' });
-  await question.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('details[open]')).toContainText('Nakon osobnog dogovora aktiviramo organizaciju');
-  await expect(page.locator('#kontakt a[href="mailto:info@promar.hr"]').first()).toBeVisible();
+
+  await page.locator('.mobile-menu summary').click();
+  await expect(page.getByRole('navigation', { name:'Mobilna navigacija' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('navigation', { name:'Mobilna navigacija' })).toBeHidden();
+  await page.locator('.mobile-menu summary').click();
+  await page.getByRole('navigation', { name:'Mobilna navigacija' }).getByRole('link', {name:'Skorica Play', exact:true}).click();
+  await expect(page).toHaveURL('/play');
+  await expect(page.locator('main a').filter({ hasText: /demo/i })).toHaveCount(2);
+  for (const a of await page.locator('main a').filter({ hasText: /demo/i }).all()) await expect(a).toHaveAttribute('href', demo);
+  await expect(page.locator('main a[href="https://app.skorica.com/login"]').first()).toHaveAttribute('href', login);
+
+  await page.locator('header a[href="/demo"]').click();
+  await expect(page).toHaveURL('/demo');
+  await expect(page.getByRole('heading', {name:'Isprobajte Skoricu'})).toBeVisible();
+  await expect(page.getByRole('link', {name:'Isprobaj besplatni demo'})).toHaveAttribute('href', demo);
+  await expect(page.locator('main article').filter({ hasText:'Skorica Club' }).locator('a[href*="/demo"]')).toHaveCount(0);
+  await page.getByText('Upoznaj Skoricu Club', {exact:true}).click();
+  await expect(page).toHaveURL('/club');
+  await expect(page.locator('main a[href*="demo"], a[href*="/register"], a[href^="https://club.skorica.com"]')).toHaveCount(0);
+  await expect(page.getByText('Dolazi uskoro', {exact:false}).first()).toBeVisible();
+
+  await page.setViewportSize({ width:1440, height:900 });
+  const navigation = page.getByRole('navigation', {name:'Glavna navigacija'});
+  await expect(navigation.getByRole('link',{name:'Skorica Club'})).toHaveAttribute('aria-current','page');
+  await navigation.getByRole('link',{name:'Reference'}).click();
+  await expect(page).toHaveURL('/#reference');
+  await expect(page.locator('#reference').getByRole('heading',{level:2})).toBeVisible();
 });
 
-
-test('anonymous demo CTAs share the canonical entry and preserve presentation/navigation', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.nav-actions').getByRole('link', { name: 'Isprobaj demo', exact: true })).toHaveAttribute('href', 'https://skorica.com/demo');
-  await expect(page.locator('.hero-actions').getByRole('link', { name: 'Isprobaj Skoricu', exact: true })).toHaveAttribute('href', 'https://skorica.com/demo');
-  await expect(page.locator('.hero-actions').getByRole('link', { name: 'Dogovori predstavljanje', exact: true })).toHaveAttribute('href', '#kontakt');
-  await expect(page.getByRole('link', { name: 'Upoznaj Skoricu', exact: true })).toHaveAttribute('href', '#pregled');
-  await expect(page.getByText('Besplatno, bez registracije i obveze.', { exact: true })).toBeVisible();
+test('HTTP redirects are temporary and new routes are local', async ({ request }) => {
+  for (const path of ['/play', '/club', '/demo', '/play/', '/club/', '/demo/']) {
+    expect((await request.get(path, {maxRedirects:0})).status()).toBe(200);
+  }
+  for (const path of ['/panadic','/panadic/2026-2027','/druga-liga']) {
+    const result = await request.get(path, {maxRedirects:0});
+    expect(result.status()).toBe(307);
+    expect(result.headers().location).toBe(`https://app.skorica.com${path}`);
+    expect(result.headers()['cache-control']).toBe('no-store');
+  }
 });
