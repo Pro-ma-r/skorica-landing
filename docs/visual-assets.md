@@ -20,3 +20,13 @@ Final project assets:
 
 The existing Skorica logo and its white variant are original application
 assets. They were reused without generating or replacing the brand identity.
+
+Skorica Club image
+
+Generated with the built-in image_gen tool on 28 November 2026. The illustrative
+scene shows a club coordinator and a coach reviewing an attendance list next to
+a local sports field, with players training in the background. The image depicts
+no named club or event. Local WebP variants use widths of 1200px and 720px.
+
+- assets/club-training.webp
+- assets/club-training-720.webp
