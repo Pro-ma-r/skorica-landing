@@ -11,7 +11,7 @@ const escapeHtml = text => text.replace(/[&<>"']/g, char => ({
 const pages = [
   { file: 'index', template: 'home', route: '/', title: 'Skorica | Manje administracije. Više sporta.', summary: 'Digitalna platforma za sportska natjecanja i klubove. Organizirajte lige i turnire uz Skorica Play. Upoznajte Skoricu Club, digitalni ured za sportske klubove.', photo: 'hvar-liga' },
   { file: 'play', template: 'play', route: '/play', title: 'Skorica Play | Organizacija liga i turnira', summary: 'Organizirajte sportske lige i turnire, složite raspored, unesite rezultate i objavite tablice. Isprobajte demonstraciju bez registracije.', photo: '19859800' },
-  { file: 'club', template: 'club', route: '/club', title: 'Skorica Club | Digitalni ured sportskog kluba', summary: 'Članstvo, financije, treninzi, dokumenti i komunikacija u jednom digitalnom uredu za sportske klubove.', photo: 'klupski-obrasci' },
+  { file: 'club', template: 'club', route: '/club', title: 'Skorica Club | Digitalni ured sportskog kluba', summary: 'Članstvo, financije, treninzi, dokumenti i komunikacija u jednom digitalnom uredu za sportske klubove.', photo: 'club-administracija' },
   { file: 'demo', template: 'demo', route: '/demo', title: 'Isprobajte Skoricu | Odabir demoa', summary: 'Isprobajte besplatni demo Skorice Play bez registracije i upoznajte Skoricu Club, digitalni ured sportskog kluba.', photo: 'klupska-dokumentacija' },
   { file: 'izvori-fotografija', template: 'photo-sources', route: '/izvori-fotografija', title: 'Izvori fotografija | Skorica', summary: 'Autori, izvori i licence fotografija na mrežnim stranicama Skorice.', photo: 'hvar-liga' },
 ];
