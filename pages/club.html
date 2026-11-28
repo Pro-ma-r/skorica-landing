@@ -5,24 +5,22 @@
         <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center section-shell hero-layout">
           <div class="lg:col-span-6 flex flex-col gap-gutter-lg hero-copy">
             <div class="flex items-center gap-gutter-sm">
-              <span class="inline-flex items-center px-3 py-1 rounded-full bg-skorica-club text-on-skorica-club font-label text-label-sm">
-                <span>Skorica Club · U razvoju · Dolazi uskoro</span>
-              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-skorica-club text-on-skorica-club font-label text-label-sm">Skorica Club</span>
             </div>
             <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-dark-on-surface text-balance">
               Cjeloviti digitalni ured sportskog kluba.
             </h1>
-            <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">Vi vodite klub. Skorica brine o administraciji. Skorica Club razvijamo kao digitalni ured za članstvo, financije, treninge, sportsku evidenciju i upravljanje klubom.</p>
+            <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">Vi vodite klub. Skorica brine o administraciji. Članstvo, uplate, treninzi, dokumentacija i rad s roditeljima na jednom mjestu.</p>
             <div class="p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline">
-              <p class="font-body text-body-md text-dark-on-surface-variant">Skorica Club je u razvoju. Sve funkcionalnosti na ovoj stranici su planirane; dostupnost će se objavljivati po fazama.</p>
+              <p class="font-body text-body-md text-dark-on-surface-variant">{{clubIntro}}</p>
             </div>
           </div>
 
           <!-- HERO PHOTO COLLAGE #C-01, #C-02, #C-03 -->
           <div class="lg:col-span-6 grid grid-cols-1 lg:grid-cols-12 gap-gutter-md hero-media">
-            <figure class="lg:col-span-12 rounded-xl bg-dark-surface-container border border-dark-outline stitch-photo photo-c-01" data-photo="C-01"><img src="/assets/sport/8941609-640.webp" srcset="/assets/sport/8941609-640.webp 640w, /assets/sport/8941609-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="1280" height="853" alt="Trener razgovara s mladim nogometašima" decoding="async" fetchpriority="high"></figure>
-            <figure class="lg:col-span-6 rounded-lg bg-dark-surface-container border border-dark-outline stitch-photo photo-c-02" data-photo="C-02"><img src="/assets/sport/6767216-640.webp" srcset="/assets/sport/6767216-640.webp 491w, /assets/sport/6767216-1280.webp 981w" sizes="(min-width: 1280px) 350px, (min-width: 1024px) 28vw, calc(50vw - 24px)" width="981" height="1472" alt="Trener i košarkašice u dvorani" decoding="async" loading="lazy"></figure>
-            <figure class="lg:col-span-6 rounded-lg bg-dark-surface-container border border-dark-outline stitch-photo photo-c-03" data-photo="C-03"><img src="/assets/sport/27299906-640.webp" srcset="/assets/sport/27299906-640.webp 553w, /assets/sport/27299906-1280.webp 1105w" sizes="(min-width: 1280px) 350px, (min-width: 1024px) 28vw, calc(50vw - 24px)" width="1105" height="1472" alt="Kopačke i nogometna lopta" decoding="async" loading="lazy"></figure>
+            <figure class="editorial-photo lg:col-span-12" data-photo="C-01" style="--media-ratio:3/2;--media-focus:50% 42%"><div><img src="/assets/sport/8941609-640.webp" srcset="/assets/sport/8941609-640.webp 640w, /assets/sport/8941609-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 32px)" width="1280" height="853" decoding="async" fetchpriority="high" alt="Trener razgovara s ekipom na otvorenom terenu"></div></figure>
+            <figure class="editorial-photo lg:col-span-6" data-photo="C-02" style="--media-ratio:4/3;--media-focus:50% 55%"><div><img src="/assets/sport/7688110-640.webp" srcset="/assets/sport/7688110-640.webp 640w, /assets/sport/7688110-1280.webp 1280w" sizes="(min-width: 1280px) 365px, (min-width: 1024px) 28vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="1280" height="960" decoding="async" loading="lazy" alt="Pregled dokumenata uz računalo"></div></figure>
+            <figure class="editorial-photo lg:col-span-6" data-photo="C-03" style="--media-ratio:4/3;--media-focus:50% 62%"><div><img src="/assets/sport/37391217-640.webp" srcset="/assets/sport/37391217-640.webp 450w, /assets/sport/37391217-1280.webp 900w" sizes="(min-width: 1280px) 365px, (min-width: 1024px) 28vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="900" height="1600" decoding="async" loading="lazy" alt="Lopte i čunjevi pripremljeni za nogometni trening"></div></figure>
           </div>
         </div>
       </section>
@@ -31,7 +29,7 @@
       <section class="py-section-lg bg-light-surface stitch-section" id="clanstvo">
         <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center section-shell">
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span class="font-label text-label-lg text-skorica-club-deep">01 · Članstvo i klupska organizacija</span>
+            <span class="font-label text-label-lg text-skorica-club-deep">Članstvo i klupska organizacija</span>
             <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
               Jedan registar za sportaše, trenere, roditelje, ekipe i sezone.
             </h2>
@@ -49,7 +47,7 @@
           </div>
 
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-            <figure class="rounded-xl bg-light-surface-container border border-light-outline-variant stitch-photo photo-c-04" data-photo="C-04"><img src="/assets/sport/8941618-640.webp" srcset="/assets/sport/8941618-640.webp 640w, /assets/sport/8941618-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="1280" height="853" alt="Sportaši na treningu na otvorenom" decoding="async" loading="lazy"></figure>
+            <figure class="editorial-photo" data-photo="C-04" style="--media-ratio:16/10;--media-focus:55% 54%"><div><img src="/assets/sport/9501968-640.webp" srcset="/assets/sport/9501968-640.webp 640w, /assets/sport/9501968-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 32px)" width="1280" height="853" decoding="async" loading="lazy" alt="Okupljanje ekipe s trenericom uz nogometni teren"></div></figure>
           </div>
         </div>
       </section>
@@ -58,12 +56,12 @@
       <section class="py-section-lg bg-light-surface-container-low border-y border-light-outline-variant stitch-section" id="clanarine">
         <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center section-shell">
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-            <figure class="rounded-xl bg-light-surface border border-light-outline-variant stitch-photo photo-c-05" data-photo="C-05"><img src="/assets/sport/8297220-640.webp" srcset="/assets/sport/8297220-640.webp 491w, /assets/sport/8297220-1280.webp 981w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="981" height="1472" alt="Pregled uplata i dokumenata uz kalkulator" decoding="async" loading="lazy"></figure>
+            <figure class="editorial-photo" data-photo="C-05" style="--media-ratio:16/10;--media-focus:51% 49%"><div><img src="/assets/sport/7109315-640.webp" srcset="/assets/sport/7109315-640.webp 640w, /assets/sport/7109315-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 32px)" width="1280" height="853" decoding="async" loading="lazy" alt="Radni sastanak uz prijenosno računalo i dokumente"></div></figure>
 
             <!-- PLANIRANI PRIKAZ APLIKACIJE: HUB3 & BANKOVNI IZVODI -->
             <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
               <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
-                <span class="font-label text-label-sm text-skorica-club-deep">PLANIRANI PRIKAZ · UPARIVANJE UPLATA</span>
+                <span class="font-label text-label-sm text-skorica-club-deep">Prikaz sučelja u razvoju · uparivanje uplata</span>
                 <span class="font-mono text-mono-sm text-light-on-surface-variant">HUB3 · 2D barkod</span>
               </div>
               <div class="grid grid-cols-3 gap-gutter-sm pt-1">
@@ -84,11 +82,11 @@
           </div>
 
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span class="font-label text-label-lg text-skorica-club-deep">02 · Članarine i naplata</span>
+            <span class="font-label text-label-lg text-skorica-club-deep">Članarine i naplata</span>
             <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
               Automatska mjesečna zaduženja, HUB3 barkodovi i uparivanje bankovnih izvoda.
             </h2>
-            <p class="font-body text-body-md text-light-on-surface-variant">Planirane su mjesečne članarine, zaduženja i HUB3 uplatnice s 2D barkodom. Uvoz bankovnih izvoda predlaže uparivanje uplata, a stanje uključuje dugovanja, preplate i podsjetnike.</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Automatsko generiranje mjesečnih zaduženja za članarine i izrada HUB3 uplatnica s 2D barkodom. Uvoz bankovnih izvoda i uparivanje uplata olakšavaju pregled dugovanja, preplata i podsjetnika.</p>
             <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-md text-light-on-surface">
               <div class="p-gutter-sm rounded bg-light-surface border border-light-outline-variant">Automatska mjesečna zaduženja</div>
               <div class="p-gutter-sm rounded bg-light-surface border border-light-outline-variant">Individualna pravila članarina</div>
@@ -105,12 +103,10 @@
 
       <!-- 4. MODUL 3: FINANCIJE I IZVJEŠTAVANJE -->
       <section class="py-section-lg bg-light-surface stitch-section" id="financije">
-        <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center section-shell">
+        <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center section-shell club-section-3">
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span class="font-label text-label-lg text-skorica-club-deep">03 · Financije i izvještavanje</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
-              Potpun nadzor nad prihodima, rashodima, sponzorstvima i izvještajima za gradove.
-            </h2>
+            <span class="font-label text-label-lg text-skorica-club-deep">Financije i izvještavanje</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Pregled klupskih financija kroz cijelu sezonu</h2>
             <p class="font-body text-body-md text-light-on-surface-variant">Evidencija pokriva prihode i rashode, donacije, sponzorstva, namjenska sredstva i putne troškove. Financijski planovi, izvještaji i izvoz olakšavaju pripremu podataka za upravu i računovođe.</p>
             <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-md text-light-on-surface">
               <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">Prihodi i rashodi</div>
@@ -125,20 +121,17 @@
           </div>
 
           <div class="lg:col-span-6 grid grid-cols-2 gap-gutter-md">
-            <figure class="rounded-lg bg-light-surface-container border border-light-outline-variant stitch-photo photo-c-06" data-photo="C-06"><img src="/assets/sport/8062355-640.webp" srcset="/assets/sport/8062355-640.webp 491w, /assets/sport/8062355-1280.webp 981w" sizes="(min-width: 1280px) 350px, (min-width: 1024px) 28vw, calc(50vw - 24px)" width="981" height="1472" alt="Financijski dokumenti i plan na računalu" decoding="async" loading="lazy"></figure>
-            <figure class="rounded-lg bg-light-surface-container border border-light-outline-variant stitch-photo photo-c-07" data-photo="C-07"><img src="/assets/sport/38808249-640.webp" srcset="/assets/sport/38808249-640.webp 414w, /assets/sport/38808249-1280.webp 828w" sizes="(min-width: 1280px) 350px, (min-width: 1024px) 28vw, calc(50vw - 24px)" width="828" height="1472" alt="Sportaš s opremom uz autobus" decoding="async" loading="lazy"></figure>
-          </div>
+            <figure class="editorial-photo" data-photo="C-06" style="--media-ratio:16/10;--media-focus:54% 48%"><div><img src="/assets/sport/6592403-640.webp" srcset="/assets/sport/6592403-640.webp 533w, /assets/sport/6592403-1280.webp 1067w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 32px)" width="1067" height="1600" decoding="async" loading="lazy" alt="Pregled dokumentacije i rad na prijenosnom računalu"></div></figure>
+            </div>
         </div>
       </section>
 
       <!-- 5. MODUL 4 & 5: TRENINZI I PORTAL ZA RODITELJE -->
       <section class="py-section-lg bg-light-surface-container-low border-y border-light-outline-variant stitch-section" id="sportski-rad">
-        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl section-shell">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl section-shell club-section-4">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <figure class="lg:col-span-5 rounded-xl bg-light-surface border border-light-outline-variant stitch-photo photo-c-08" data-photo="C-08"><img src="/assets/sport/8941569-640.webp" srcset="/assets/sport/8941569-640.webp 640w, /assets/sport/8941569-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="1280" height="853" alt="Trener s bilježnicom tijekom treninga" decoding="async" loading="lazy"></figure>
-
             <div class="lg:col-span-7 flex flex-col gap-gutter-md">
-              <span class="font-label text-label-lg text-skorica-club-deep">04 · Treninzi i sportski rad</span>
+              <span class="font-label text-label-lg text-skorica-club-deep">Treninzi i sportski rad</span>
               <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
                 Kalendar treninga, raspored dvorana i evidencija prisutnosti.
               </h2>
@@ -153,7 +146,7 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-gutter-lg border-t border-light-outline-variant">
             <div class="lg:col-span-7 flex flex-col gap-gutter-md">
-              <span class="font-label text-label-lg text-skorica-club-deep">05 · Portal za roditelje i članove</span>
+              <span class="font-label text-label-lg text-skorica-club-deep">Portal za roditelje i članove</span>
               <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
                 Sve za roditelje na jednom mjestu — i za više djece odjednom.
               </h2>
@@ -163,11 +156,10 @@
                 <div class="p-gutter-sm rounded bg-light-surface border border-light-outline-variant">Obavijesti i potvrde dolaska</div>
                 <div class="p-gutter-sm rounded bg-light-surface border border-light-outline-variant">Upravljanje podacima više djece</div>
               </div>
-            <p>Planirane su obavijesti, komunikacija i pristup članova i roditelja prema ulozi.</p>
+            <p>Obavijesti, potvrde dolaska i pristup klupskim informacijama prema ulozi.</p>
 </div>
 
-            <figure class="lg:col-span-5 rounded-xl bg-light-surface border border-light-outline-variant stitch-photo photo-c-09" data-photo="C-09"><img src="/assets/sport/6750050-640.webp" srcset="/assets/sport/6750050-640.webp 640w, /assets/sport/6750050-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="1280" height="853" alt="Publika na tribini uz igralište" decoding="async" loading="lazy"></figure>
-          </div>
+            </div>
         </div>
       </section>
 
@@ -178,37 +170,35 @@
             <!-- DOKUMENTACIJA UDRUGE -->
             <article class="lg:col-span-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-sm">
-                <span class="font-label text-label-sm text-skorica-club-deep">06 · Dokumentacija udruge</span>
+                <span class="font-label text-label-sm text-skorica-club-deep">Dokumentacija udruge</span>
                 <h3 class="font-headline text-headline-md text-light-on-surface">Rokovi, licence i arhiva</h3>
                 <p class="font-body text-body-md text-light-on-surface-variant">
                   Liječnički pregledi i rokovi, registracije i licence, suglasnosti, osiguranje, statuti i pravilnici, skupštine, zapisnici, odluke, mandati i arhiva dokumenata.
                 </p>
               </div>
-              <figure class="rounded-lg bg-light-surface border border-light-outline-variant stitch-photo photo-c-10" data-photo="C-10"><img src="/assets/sport/6076134-640.webp" srcset="/assets/sport/6076134-640.webp 491w, /assets/sport/6076134-1280.webp 981w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="981" height="1472" alt="Fizioterapija sportaša" decoding="async" loading="lazy"></figure>
+              <figure class="editorial-photo" data-photo="C-10" style="--media-ratio:3/2;--media-focus:50% 39%"><div><img src="/assets/sport/20860616-640.webp" srcset="/assets/sport/20860616-640.webp 640w, /assets/sport/20860616-1280.webp 1280w" sizes="(min-width: 1280px) 365px, (min-width: 1024px) 28vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="1280" height="853" decoding="async" loading="lazy" alt="Fizioterapeut provjerava pokretljivost noge"></div></figure>
             </article>
 
             <!-- OPREMA I IMOVINA -->
             <article class="lg:col-span-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-sm">
-                <span class="font-label text-label-sm text-skorica-club-deep">07 · Oprema i imovina</span>
+                <span class="font-label text-label-sm text-skorica-club-deep">Oprema i imovina</span>
                 <h3 class="font-headline text-headline-md text-light-on-surface">Inventar, dresovi i objekti</h3>
                 <p class="font-body text-body-md text-light-on-surface-variant">
                   Inventar kluba, zaduženja opreme po članovima, garniture dresova, klupska vozila te objekti i evidencija održavanja.
                 </p>
               </div>
-              <figure class="rounded-lg bg-light-surface border border-light-outline-variant stitch-photo photo-c-11" data-photo="C-11"><img src="/assets/sport/30490956-640.webp" srcset="/assets/sport/30490956-640.webp 414w, /assets/sport/30490956-1280.webp 828w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="828" height="1472" alt="Kopačka i lopta na travnjaku" decoding="async" loading="lazy"></figure>
+              <figure class="editorial-photo" data-photo="C-11" style="--media-ratio:3/2;--media-focus:50% 56%"><div><img src="/assets/sport/2128220-640.webp" srcset="/assets/sport/2128220-640.webp 640w, /assets/sport/2128220-1280.webp 1280w" sizes="(min-width: 1280px) 365px, (min-width: 1024px) 28vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="1280" height="853" decoding="async" loading="lazy" alt="Oznake i rekviziti za trening na terenu"></div></figure>
             </article>
 
             <!-- NATJECANJA & INTEGRACIJA SA SKORICOM PLAY -->
             <article class="lg:col-span-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-sm">
-                <span class="font-label text-label-sm text-skorica-orange-deep">08 · Natjecanja i Play</span>
+                <span class="font-label text-label-sm text-skorica-orange-deep">Natjecanja i Play</span>
                 <h3 class="font-headline text-headline-md text-light-on-surface">Nastupi, medalje i povezivanje</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant">
-                  Evidencija natjecanja i rezultata, nastupi i medalje te buduća izravna integracija sa sustavom Skorica Play.
-                </p>
+                <p class="font-body text-body-md text-light-on-surface-variant">Evidencija natjecanja, rezultata, nastupa i medalja. Povezivanje klupske sportske evidencije s natjecanjima u sustavu Skorica Play.</p>
               </div>
-              <figure class="rounded-lg bg-light-surface border border-light-outline-variant stitch-photo photo-c-12" data-photo="C-12"><img src="/assets/sport/15869385-640.webp" srcset="/assets/sport/15869385-640.webp 491w, /assets/sport/15869385-1280.webp 981w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="981" height="1472" alt="Mladi sportaši s medaljama" decoding="async" loading="lazy"></figure>
+              <figure class="editorial-photo" data-photo="C-12" style="--media-ratio:3/2;--media-focus:48% 22%"><div><img src="/assets/sport/15869385-640.webp" srcset="/assets/sport/15869385-640.webp 491w, /assets/sport/15869385-1280.webp 981w" sizes="(min-width: 1280px) 365px, (min-width: 1024px) 28vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="981" height="1472" decoding="async" loading="lazy" alt="Mladi sportaši s medaljama nakon natjecanja"></div></figure>
             </article>
           </div>
         </div>
@@ -216,13 +206,11 @@
 
       <!-- 7. DODATNA POGODNOST NA KRAJU: JAVNA KLUPSKA WEB STRANICA -->
       <section class="py-section-lg bg-light-surface-container-low border-t border-light-outline-variant stitch-section" id="klupska-stranica">
-        <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center section-shell">
+        <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center section-shell club-section-6">
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
             <span class="font-label text-label-lg text-skorica-club-deep">Dodatna pogodnost</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
-              Automatski generirana javna web stranica kluba — bez dodatnog održavanja.
-            </h2>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Planirana javna klupska stranica objavljuje odabrane podatke koje klub već vodi. Dodatak uključuje izradu grafika za društvene mreže, primjerice za najave i rezultate.</p>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Klupska web stranica iz podataka koje već vodite</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Javni rasporedi, rezultati, novosti i online upisi na klupskoj web stranici. Priprema grafika za najave i rezultate na društvenim mrežama.</p>
             <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-md text-light-on-surface">
               <div class="p-gutter-sm rounded bg-light-surface border border-light-outline-variant">Vizualni identitet prema grbu kluba</div>
               <div class="p-gutter-sm rounded bg-light-surface border border-light-outline-variant">Javni rasporedi i rezultati</div>
@@ -231,11 +219,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-6 grid grid-cols-2 gap-gutter-md">
-            <figure class="rounded-lg bg-light-surface border border-light-outline-variant stitch-photo photo-c-13" data-photo="C-13"><img src="/assets/sport/28260829-640.webp" srcset="/assets/sport/28260829-640.webp 640w, /assets/sport/28260829-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="1280" height="914" alt="Mlada ekipa u krugu prije utakmice" decoding="async" loading="lazy"></figure>
-            <figure class="rounded-lg bg-light-surface border border-light-outline-variant stitch-photo photo-c-14" data-photo="C-14"><img src="/assets/sport/19793235-640.webp" srcset="/assets/sport/19793235-640.webp 450w, /assets/sport/19793235-1280.webp 900w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)" width="900" height="1472" alt="Mladi sportaš na nogometnom treningu" decoding="async" loading="lazy"></figure>
           </div>
-        </div>
       </section>
 
       <!-- 8. STATUS RAZVOJA & KONTAKT (BEZ REGISTRACIJE I CIJENA) -->
@@ -243,13 +227,9 @@
         <div class="max-w-7xl mx-auto px-gutter-xl section-shell">
           <div class="rounded-xl bg-skorica-charcoal text-on-skorica-charcoal p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div class="lg:col-span-8 flex flex-col gap-gutter-md">
-              <span class="font-label text-label-lg text-skorica-club-soft">Skorica Club je u razvoju</span>
-              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
-                Želite razgovarati o potrebama vašeg sportskog kluba?
-              </h2>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Javite se timu Promar na info@promar.hr. U međuvremenu, ako organizirate lige ili turnire, možete odmah isprobati Skorica Play.
-              </p>
+              <span class="font-label text-label-lg text-skorica-club-soft">Kontakt</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">Razgovarajmo o vašem klubu</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Želite saznati više o Skorici Club? Javite nam se.</p>
             </div>
             <div class="lg:col-span-4 flex flex-col gap-gutter-md">
               <a href="mailto:info@promar.hr" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-skorica-club text-on-skorica-club font-label text-label-lg">

@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/', photos: 10, sections: 6 },
-  { path: '/play', photos: 11, sections: 7 },
-  { path: '/club', photos: 14, sections: 8 },
+  { path: '/', photos: 8, sections: 6 },
+  { path: '/play', photos: 13, sections: 7 },
+  { path: '/club', photos: 9, sections: 8 },
   { path: '/demo', photos: 2, sections: 2 },
 ];
 const demo = 'https://app.skorica.com/demo';
@@ -95,4 +95,28 @@ test('HTTP redirects are temporary and new routes are local', async ({ request }
     expect(result.headers().location).toBe(`https://app.skorica.com${path}`);
     expect(result.headers()['cache-control']).toBe('no-store');
   }
+});
+
+test('photos are unique, Play uses authentic captures and Club status is consistent', async ({ page }) => {
+  const photoUrls = new Set();
+  for (const { path } of pages) {
+    await page.goto(path);
+    const photos = await page.locator('main .editorial-photo img').evaluateAll(images => images.map(image => image.getAttribute('src')));
+    for (const src of photos) {
+      expect(photoUrls.has(src), src).toBe(false);
+      photoUrls.add(src);
+    }
+    const copy = await page.locator('main').innerText();
+    expect(copy).not.toMatch(/SaaS|kaos|planirano je|planirane su|buduća izravna/i);
+    expect(copy).not.toContain('{{club');
+    if (path === '/club') {
+      await expect(page.getByText('Dolazi uskoro – upoznajte mogućnosti sustava Skorica Club koji je trenutačno u razvoju.', { exact: true })).toBeVisible();
+    }
+    if (path === '/play') {
+      await expect(page.locator('[data-screen]')).toHaveCount(9);
+      await expect(page.locator('.reference-gallery [data-screen]')).toHaveCount(3);
+      await expect(page.locator('.mobile-shot img')).toHaveCount(1);
+    }
+  }
+  expect(photoUrls.size).toBe(23);
 });

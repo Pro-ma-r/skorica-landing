@@ -21,3 +21,7 @@ Stvarna javna snimka zauzima mjesto predviđeno za neodobrenu arhivsku fotografi
 ## Povrat
 
 Prije produkcijske objave dovoljno je zatvoriti radni PR. Nakon odobrene objave povrat podrazumijeva povrat commita marketing repozitorija i ponovno objavljivanje prethodnog statičkog builda. U postupku nema migracija ili promjena baze.
+
+## Dorada nakon pregleda vlasnika
+
+Vidljivi status Cluba i opis za tražilice uređuju se u datoteci content/club-status.json. Snimke Playa mogu se povećati. Svaka je označena kao javni ili ogledni prikaz. Popis vizuala i licencija nalazi se u [visual-assets.md](visual-assets.md). Za mjesta bez odgovarajućeg arhivskog kadra, [POTREBNE_FOTOGRAFIJE.md](POTREBNE_FOTOGRAFIJE.md) daje kratke upute za snimanje kao krajnju opciju.
