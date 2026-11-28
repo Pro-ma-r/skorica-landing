@@ -301,3 +301,36 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 419px) {
   .play-feature-grid { grid-template-columns: 1fr; }
 }
+
+.feature-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+.feature-heading svg {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #a83900;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.play-feature:has(.feature-heading) p { padding-left: 37px; }
+.play-benefits .play-feature { border-color: transparent; background: transparent; padding-inline: 0; }
+.play-benefits .play-feature p { padding-left: 0; }
+#glavni-sadrzaj:has(.club-hero) .feature-heading svg {
+  flex-basis: 32px;
+  width: 32px;
+  height: 32px;
+  margin-top: 4px;
+  stroke: #00504a;
+}
+.demo-example {
+  background: #fff;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  align-items: center;
+}
+.demo-example img { width: 100%; height: auto; }

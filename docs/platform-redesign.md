@@ -10,13 +10,13 @@ Landing je zaseban statički projekt. Skorica Play komercijalni je naziv postoje
 
 - Play, pregled glavne grane `Pro-ma-r/skorica-app` na reviziji `f28c51f`. Standardne lige, turnirski raspored i završnica provjereni su u `app/account/[orgId]/seasons/[seasonId]/` te odgovarajućim integracijskim testovima. Sastavi, evidencija igrača i utakmica potvrđeni su u podmapama `players/` i `matches/[matchId]/statistics/`. Višefazni raspored, kategorije, provjera zauzetosti terena, izvještaji i javne projekcije potvrđeni su prema `docs/staged-leagues.md`, `lib/staged-league-access.ts` i javnim stranicama. Primjenjivost planiranja satnice i pojedinih izvještaja ovisi o formatu natjecanja.
 - Club, `SKORICA_CLUB_SPECIFICATION_v2.md`. Članstvo, financije, sportski rad, roditelji, dokumentacija, upravljanje udrugom, imovina, sportska povijest i klupska stranica predstavljeni su kao planirane funkcionalne cjeline. Integracija s Playom slijedi u budućnosti.
-- Liga NSVG-a, [javni prikaz sezone](https://skorica.com/panadic) i dokumentacija `docs/staged-leagues.md` u aplikacijskom repozitoriju. 52 ekipe, četiri kategorije, 263 susreta prije završnice i 25 susreta za plasman. Javni prikaz sezone 28. studenoga 2026. sadržavao je 288 utakmica u rasporedu.
+- Panadić liga, [službeno glasilo](https://www.nsvg.hr/?p=7563), [javni prikaz sezone](https://skorica.com/panadic) i dokumentacija `docs/staged-leagues.md` u aplikacijskom repozitoriju. 52 ekipe, četiri kategorije, 263 susreta prije završnice i 25 susreta za plasman. Javni prikaz sezone 28. studenoga 2026. sadržavao je 288 utakmica u rasporedu.
 
 ## Prilagodbe izvoza
 
 Sve sekcije desktop predložaka dostupne su i na telefonu. Mobilna navigacija, redoslijed uvodnog sadržaja, prelom tipografije i razmaci slijede mobilne predloške. Uvodne sekcije koriste po jedan kadar. Dodatne sekcije iz desktop predložaka nastavljaju se ispod sažetijih mobilnih dijelova jer svi moduli trebaju biti dostupni na oba prikaza.
 
-Naslovnica sadrži kompaktnu tekstualnu referencu na Ligu NSVG-a. Play ima isti skup pokazatelja i jednu snimku javne tablice. Stvarne snimke Playa odvojene su od označenih Stitch koncepata financija i klupske web stranice.
+Naslovnica sadrži kompaktnu tekstualnu referencu na Panadić ligu. Play ima isti skup pokazatelja i jednu snimku javne tablice. Stvarne snimke Playa odvojene su od označenih Stitch koncepata financija i klupske web stranice.
 
 ## Povrat
 
