@@ -1,0 +1,39 @@
+[
+  {
+    "key": "play",
+    "name": "Skorica Play",
+    "status": "Dostupno",
+    "photo": "H-02",
+    "asset": "37546697",
+    "height": "960",
+    "focus": "50% 50%",
+    "alt": "Nogometna sutkinja prati utakmicu uz aut-liniju",
+    "title": "Organizacija sportskih liga i turnira",
+    "description": "Složite raspored i unesite rezultate. Raspored, tablice i završnicu podijelite s ekipama i publikom.",
+    "features": [
+      "Lige i turniri",
+      "Satnica i tereni",
+      "Automatske tablice",
+      "Javne stranice"
+    ],
+    "action": "Upoznaj Skoricu Play"
+  },
+  {
+    "key": "club",
+    "name": "Skorica Club",
+    "photo": "H-03",
+    "asset": "klupska-dokumentacija",
+    "height": "853",
+    "focus": "50% 54%",
+    "alt": "Ruke, laptop i dokumenti na radnom stolu",
+    "title": "Upravljanje sportskim klubovima",
+    "description": "Vodite članstvo, financije, treninge i dokumentaciju. Roditeljima olakšajte pregled rasporeda i obveza.",
+    "features": [
+      "Članovi i pristupnice",
+      "Članarine i HUB3",
+      "Treninzi i dolasci",
+      "Portal za roditelje"
+    ],
+    "action": "Upoznaj Skoricu Club"
+  }
+]

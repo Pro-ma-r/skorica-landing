@@ -1,32 +1,24 @@
-Image assets for the Skorica landing page
+# Fotografije i prikazi proizvoda
 
-Generated with the built-in image_gen tool on 13 October 2026.
-These are illustrative AI images, not photographs of a named client or event.
-No tracking, remote image hosts, external fonts or client personal data are introduced.
+| Mjesto | Fotografija i autor | Izvor i licenca |
+|---|---|---|
+| Naslovnica, uvod | Hvarska nogometna liga, Stari Grad, 3.11.2007. · Ante Perkovic | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hvarska_nogometna_liga,_Stari_Grad,_3.11.2007..jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Prilagođena svjetlina, veličina i format. |
+| Club, koncept klupske stranice | Klupe uz igralište Trnoc · BikeMike · Podturen | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:20100819-fu%C3%9Fballplatz-soccer-football-ground-nogometno-igrali%C5%A1te-trnoc-%C4%8Dakove%C4%8Dka-%C5%A1kolska-stadion-nk-podturen-gerade-trainerb%C3%A4nke-dugouts-14.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Prilagođen kadar i zatamnjenje u oba prikaza istoga sučelja. |
+| Naslovnica, Club | Pregled dokumenata uz laptop · SHVETS production | [Pexels](https://www.pexels.com/photo/a-person-holding-documents-7545311/) |
+| Club, uvod | Pregled računa i dokumenata uz laptop · kaboompics | [Pexels](https://www.pexels.com/photo/a-woman-working-at-the-office-5900130/) |
+| Naslovnica, Play | Nogometna sutkinja u Wrocławu · SHOX ART | [Pexels](https://www.pexels.com/photo/football-referee-at-city-stadium-in-wroclaw-37546697/) |
+| Play, uvod | Bilješke uz teren tijekom utakmice · Victor Chijioke | [Pexels](https://www.pexels.com/photo/coach-taking-notes-during-game-19859800/) |
+| Odabir demoa, Club | Obrazac i laptop · Kampus Production | [Pexels](https://www.pexels.com/photo/woman-writing-on-a-document-8036881/) |
 
-Hero source prompt
-Use case: photorealistic-natural. Asset type: premium sports software landing page editorial photograph, landscape 3:2. Primary request: an authentic local amateur football match in a small modern European sports ground, late afternoon into evening, shot by a professional sports photographer. Composition: low sideline angle, one adult athlete in a plain warm orange jersey controlling a football in the foreground on the right half, another adult in a plain charcoal jersey in the midground, goal and a few softly blurred spectators in the distant background. Realistic grass texture, natural athletic anatomy, believable ball position, no dramatic collision, candid competition. Lighting: beautiful soft floodlights and warm fading sunlight, rich deep green grass, restrained charcoal and orange accents, premium natural color grading. Leave some calm softly blurred space in the upper left so a separate HTML information card can be overlaid; do not render any text or UI. Constraints: all people are adults, no recognizable public figure, no club badges, no sponsor logos, no writing, no watermarks, no trophy, no collage. This is illustrative imagery, not a photograph of any actual named competition.
+Sve fotografije s Pexelsa koriste [Pexels License](https://www.pexels.com/license/). Kadar je prilagođen pojedinom prikazu, a izvornici posluženi kao WebP u dvije širine. Kad izvor ne navodi lokaciju, fotografija se koristi kao neutralan primjer sportskog okruženja. Atribucije, izvor i izmjene nalaze se na javnoj stranici `/izvori-fotografija`, dostupnoj iz podnožja. Fotografije sa ShareAlike licencom zadržavaju pripadajuće uvjete u prilagođenom formatu.
 
-Organizers source prompt
-Use case: photorealistic-natural. Asset type: premium sports competition software landing page supporting editorial photograph, landscape 3:2. Primary request: a professional local football competition organizer checking the match schedule on a tablet beside an outdoor football pitch. Two adult organizers, woman and man in casual smart charcoal sports jackets, candid side view at a modest sideline desk, one holds a tablet with its screen angled away so no interface or writing is visible, football players softly blurred far behind. Setting: clean small European community sports facility, natural daylight, authentic and understated. Composition: organizers to the center-left with a real football pitch and goal giving context, waist-up medium-wide framing. Lighting: soft warm light, charcoal, muted green and subtle warm orange details, natural realistic skin and hands, high-end editorial photography. Constraints: no badges, brand logos, readable text, watermark, minors, false corporate endorsements or staged handshakes.
+## Odabir motiva
+Uvod naslovnice prikazuje stvarnu utakmicu Hvarske lige u Starom Gradu. Kartica Playa prikazuje rad nogometne sutkinje na utakmici u Wrocławu. Club prikazuje rad s klupskom dokumentacijom kroz licencirane ilustrativne fotografije bez tvrdnje da su snimljene u stvarnom klubu. Play prikazuje vođenje bilježaka uz sportski teren, a kartica za demo unos rezultata iz ogledne lige. Panadić liga ima vlastitu kompaktnu referencu s podacima i snimkom javne tablice.
+ 
+## Prikazi sučelja
 
-Web delivery uses 1440px and 800px WebP variants at quality 82.
+- Referenca Panadić lige sadrži javnu poveznicu. Na Playu je uz nju jedna snimka tablice, izrezana iz [javnog prikaza natjecanja](https://skorica.com/panadic). Tekst i podaci same aplikacije ostali su isti.
+- Raspored i završnica snimljeni su u stvarnim komponentama Skorice Play s oglednim podacima. Sve su snimke statične. Interaktivni pregled je u postojećem Play demou.
+- Club koristi izvorne Stitch predloške `klupski_ured_financije_i_izvje_taj`, `nk_kvarner_rijeka_slu_bena_stranica_desktop` i `nk_kvarner_rijeka_slu_bena_stranica_mobitel` iz projektnih izvozâ. Oba prikaza javne klupske stranice završavaju na kraju odjeljka s utakmicama. Fotografski sloj je iz Podturna. Imena i iznosi u konceptima potječu iz Stitch oglednih podataka.
 
-Final project assets:
-- assets/matchday-hero.webp
-- assets/matchday-hero-800.webp
-- assets/competition-organizers.webp
-- assets/competition-organizers-800.webp
-
-The existing Skorica logo and its white variant are original application
-assets. They were reused without generating or replacing the brand identity.
-
-Skorica Club image
-
-Generated with the built-in image_gen tool on 28 November 2026. The illustrative
-scene shows a club coordinator and a coach reviewing an attendance list next to
-a local sports field, with players training in the background. The image depicts
-no named club or event. Local WebP variants use widths of 1200px and 720px.
-
-- assets/club-training.webp
-- assets/club-training-720.webp
+- Priložena uplatnica HUB 3A i bankovni izvod prikazani su nakon trajnog prekrivanja osobnih, bankovnih i transakcijskih podataka, uključujući barkod. Izvorne slike nisu dio weba. Uparivanje slijedi primjer iz Stitchova prikaza `blagajna_uvoz_bankovnog_izvoda`. Uparivanje koristi odvojene sintetičke podatke.

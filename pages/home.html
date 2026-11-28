@@ -1,0 +1,97 @@
+<main class="flex-1" id="glavni-sadrzaj" tabindex="-1">
+
+      <!-- 1. HERO SEKCIJA S VELIKOM SPORTSKOM FOTOGRAFIJOM -->
+      <section class="marketing-intro stitch-section stitch-hero home-hero">
+        <span id="pregled" class="anchor-target"></span><div class="max-w-7xl mx-auto px-gutter-xl py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center section-shell hero-layout">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg hero-copy">
+            <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-light-on-surface text-balance">
+              Manje administracije. Više sporta.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">Složite raspored lige, objavite rezultate ili vodite članstvo, uplate i treninge svojeg kluba. Više vremena ostaje za ljude i sport.</p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm hero-actions">
+              <a href="#proizvodi" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-skorica-orange text-on-skorica-orange font-label text-label-lg hover:bg-skorica-orange-deep hover:text-on-skorica-charcoal transition-colors duration-state-change">
+                <span>Istraži proizvode</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              </a>
+              <a href="/demo" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span>Isprobaj besplatni demo</span>
+              </a>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-lg pt-gutter-md border-t border-light-outline-variant hero-products">
+              <a href="/play">
+                <p class="font-title text-title-md text-skorica-orange-deep">Skorica Play</p>
+                <p class="font-body text-label-lg text-light-on-surface-variant">Lige i turniri · Dostupno odmah</p>
+              </a>
+              <a href="/club">
+                <p class="font-title text-title-md text-light-on-surface">Skorica Club</p>
+                <p class="font-body text-label-lg text-light-on-surface-variant">Upravljanje klubom · {{clubStatus}}</p>
+              </a>
+            </div>
+          </div>
+
+          <!-- HERO PHOTO SLOT #H-01 -->
+          <div class="lg:col-span-6 hero-media">
+            <figure class="editorial-photo" data-photo="H-01" style="--media-ratio:3/2;--media-focus:50% 50%"><div><img src="/assets/sport/hvar-liga-640.webp" srcset="/assets/sport/hvar-liga-640.webp 640w, /assets/sport/hvar-liga-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 32px)" width="1280" height="960" decoding="async" fetchpriority="high" alt="Nogometaši u igri na utakmici Hvarske lige u Starom Gradu"></div></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DVA RAVNOPRAVNA PROIZVODA ODMAH U PRVOM DIJELU -->
+      <section id="proizvodi" class="py-section-lg bg-light-surface stitch-section">
+        <span id="mogucnosti" class="anchor-target"></span><div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl section-shell">
+          <div class="flex items-end justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" id="skorica-club">Za organizatore natjecanja i sportske klubove</h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md">Vodite raspored i rezultate natjecanja uz Skoricu Play ili upoznajte mogućnosti Skorice Club za svakodnevni rad kluba.</p>
+          </div>
+
+          <div class="home-product-grid">{{productCards}}</div>
+        </div>
+      </section>
+
+      <section class="stitch-section py-section-sm bg-light-surface-container-low" aria-labelledby="jednostavnije">
+        <span id="kako-radi" class="anchor-target"></span>
+        <div class="site-shell compact-benefit">
+          <h2 id="jednostavnije" class="font-headline text-headline-md">Manje Excel tablica i papirnatih zapisnika</h2>
+          <p class="text-body-md text-light-on-surface-variant">Kad su termini, rezultati i obveze na jednom mjestu, manje je traženja po porukama i prepisivanja između tablica.</p>
+        </div>
+      </section>
+
+      <section id="reference" class="stitch-section py-section-sm" aria-labelledby="nsvg-home-title">
+        <div class="site-shell compact-reference">
+          <div class="reference-copy">
+            <h2 id="nsvg-home-title" class="font-headline text-headline-md">Panadić liga</h2>
+            <p class="text-body-md text-light-on-surface-variant">Zimsko natjecanje mladih nogometaša uz pokroviteljstvo Nogometnog saveza Velike Gorice (NSVG). Pratite raspored, rezultate i poredak za četiri dobne kategorije u sezoni 2026./2027.</p>
+            <p><a class="inline-link" href="https://skorica.com/panadic">Otvori javno natjecanje</a></p>
+          </div>
+          {{leagueStats}}
+        </div>
+      </section>
+
+      <!-- 6. KONTAKT SEKCIJA -->
+      <section id="kontakt" class="py-section-lg bg-light-surface stitch-section">
+        <span id="faq" class="anchor-target"></span><span id="pristup" class="anchor-target"></span><div class="max-w-7xl mx-auto px-gutter-xl section-shell">
+          <div class="rounded-xl bg-skorica-charcoal text-on-skorica-charcoal p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+                Sljedeća sezona počinje dobrim planom.
+              </h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Želite saznati više o Skorici Play ili Skorici Club? Javite nam se.</p>
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <a href="/demo" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-skorica-orange text-on-skorica-orange font-label text-label-lg hover:bg-skorica-orange-deep hover:text-on-skorica-charcoal transition-colors duration-state-change">
+                <span>Isprobaj besplatni demo</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+              <a href="mailto:info@promar.hr" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded border border-dark-outline text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                <span>info@promar.hr</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
