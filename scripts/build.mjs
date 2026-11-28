@@ -9,11 +9,11 @@ const escapeHtml = text => text.replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 const pages = [
-  { file: 'index', template: 'home', route: '/', title: 'Skorica | Manje administracije. Više sporta.', summary: 'Digitalna platforma za sportska natjecanja i klubove. Organizirajte lige i turnire uz Skorica Play. Upoznajte Skoricu Club, digitalni ured za sportske klubove.', photo: 'radni-stol' },
+  { file: 'index', template: 'home', route: '/', title: 'Skorica | Manje administracije. Više sporta.', summary: 'Digitalna platforma za sportska natjecanja i klubove. Organizirajte lige i turnire uz Skorica Play. Upoznajte Skoricu Club, digitalni ured za sportske klubove.', photo: 'hvar-liga' },
   { file: 'play', template: 'play', route: '/play', title: 'Skorica Play | Organizacija liga i turnira', summary: 'Organizirajte sportske lige i turnire, složite raspored, unesite rezultate i objavite tablice. Isprobajte demonstraciju bez registracije.', photo: '19859800' },
-  { file: 'club', template: 'club', route: '/club', title: 'Skorica Club | Digitalni ured sportskog kluba', summary: 'Članstvo, financije, treninzi, dokumenti i komunikacija u jednom digitalnom uredu za sportske klubove.', photo: 'klupski-ured' },
+  { file: 'club', template: 'club', route: '/club', title: 'Skorica Club | Digitalni ured sportskog kluba', summary: 'Članstvo, financije, treninzi, dokumenti i komunikacija u jednom digitalnom uredu za sportske klubove.', photo: 'klupski-obrasci' },
   { file: 'demo', template: 'demo', route: '/demo', title: 'Isprobajte Skoricu | Odabir demoa', summary: 'Isprobajte besplatni demo Skorice Play bez registracije i upoznajte Skoricu Club, digitalni ured sportskog kluba.', photo: 'klupska-dokumentacija' },
-  { file: 'izvori-fotografija', template: 'photo-sources', route: '/izvori-fotografija', title: 'Izvori fotografija | Skorica', summary: 'Autori, izvori i licence fotografija na mrežnim stranicama Skorice.', photo: 'radni-stol' },
+  { file: 'izvori-fotografija', template: 'photo-sources', route: '/izvori-fotografija', title: 'Izvori fotografija | Skorica', summary: 'Autori, izvori i licence fotografija na mrežnim stranicama Skorice.', photo: 'hvar-liga' },
 ];
 const legal = ['support', 'usage', 'privacy', 'cookies'];
 const files = ['styles.css', 'favicon.svg', 'information.css', 'information.js', 'navigation.js', 'robots.txt', 'fonts.css', ...legal.map(key => key + '.html')];
@@ -57,7 +57,7 @@ for (const { file, template, route, title, summary, photo } of pages) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<meta name="theme-color" content="#292b31">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:locale" content="hr_HR">

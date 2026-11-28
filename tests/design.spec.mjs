@@ -106,7 +106,7 @@ test('photos are unique, Play uses authentic captures and Club status is consist
       expect(photoUrls.has(src), src).toBe(false);
       photoUrls.add(src);
     }
-    await expect(page.locator('header .site-logo img')).toHaveAttribute('src', '/assets/skorica-logo-white.svg');
+    await expect(page.locator('header .site-logo img')).toHaveAttribute('src', '/assets/skorica-logo.svg');
     await expect(page.locator('main > section').first()).toHaveClass(/marketing-intro/);
     await expect(page.locator('footer a[href="/izvori-fotografija"]')).toHaveCount(1);
     await expect(page.locator('main .editorial-photo figcaption')).toHaveCount(0);
@@ -115,6 +115,7 @@ test('photos are unique, Play uses authentic captures and Club status is consist
     await expect(page.locator('main a[href$=".webp"]')).toHaveCount(0);
     if (path === '/') {
       await expect(page.locator('#reference img')).toHaveCount(0);
+      await expect(page.locator('.home-hero img')).toHaveAttribute('src', /hvar-liga/);
       await expect(page.locator('#reference h2')).toHaveText('Panadić liga');
       await expect(page.locator('.compact-benefit img')).toHaveCount(0);
       await expect(page.locator('#reference a[href="https://skorica.com/panadic"]')).toHaveCount(1);
@@ -123,11 +124,12 @@ test('photos are unique, Play uses authentic captures and Club status is consist
     expect(copy).not.toContain('{{club');
     if (path === '/club') {
       await expect(page.locator('.club-hero .status-pill')).toHaveText('Dolazi uskoro');
-      await expect(page.locator('.club-hero img')).toHaveAttribute('src', /klupski-ured/);
+      await expect(page.locator('.club-hero img')).toHaveAttribute('src', /klupski-obrasci/);
       await expect(page.locator('h2.feature-heading svg')).toHaveCount(6);
       await expect(page.locator('#klupska-stranica .club-concept-pair img')).toHaveCount(2);
-      await expect(page.locator('.membership-flow')).toContainText('Uparivanje s članarinama');
-      await expect(page.locator('.membership-flow')).toContainText('HUB3 uplatnica');
+      await expect(page.locator('.reconciliation')).toContainText('Uparivanje uplata s članarinama');
+      await expect(page.locator('.membership-flow')).toContainText('HUB 3A uplatnica');
+      await expect(page.locator('.statement-example table')).toBeVisible();
     }
     if (path === '/play') {
       await expect(page.locator('#liga-nsvg img')).toHaveCount(1);
