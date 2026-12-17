@@ -56,3 +56,14 @@ test('malformed or deep aliases never become redirects', () => {
     assert.equal(resolve(path), null, path);
   assert.equal(resolve(`/${'a'.repeat(80)}`).type, 'redirect');
 });
+
+test('Club DEMO calls to action are scoped to the home and Club pages', async () => {
+  const homeSource = await readFile(new URL('../pages/home.html', import.meta.url), 'utf8');
+  const header = await readFile(new URL('../partials/header.html', import.meta.url), 'utf8');
+  const build = await readFile(new URL('./build.mjs', import.meta.url), 'utf8');
+  assert.equal((homeSource.match(/href="https:\/\/club[.]skorica[.]com\/demo"/g) ?? []).length, 2);
+  assert.match(header, /href="{{demoUrl}}" class="demo-button"/);
+  assert.ok(build.includes("const clubDemo = 'https://club.skorica.com/demo'"));
+  assert.ok(build.includes("route === '/' || route === '/club' ? clubDemo : '/demo'"));
+  assert.ok(build.includes("product.key === 'play' ? '<a class=\"inline-link\" href=\"/demo\">"));
+});
