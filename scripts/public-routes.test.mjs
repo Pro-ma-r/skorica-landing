@@ -67,3 +67,20 @@ test('Club DEMO calls to action are scoped to the home and Club pages', async ()
   assert.ok(build.includes("route === '/' || route === '/club' ? clubDemo : '/demo'"));
   assert.ok(build.includes("product.key === 'play' ? '<a class=\"inline-link\" href=\"/demo\">"));
 });
+
+test('built landing pages expose equal product access and direct Club DEMO links', async () => {
+  const dist = name => readFile(new URL('../dist/' + name + '.html', import.meta.url), 'utf8');
+  const [home, club, demo, play] = await Promise.all(['index', 'club', 'demo', 'play'].map(dist));
+  const clubLink = 'href="https://club.skorica.com/demo"';
+  const playLink = 'href="https://app.skorica.com/demo"';
+  for (const html of [home, club, demo]) {
+    assert.ok(html.includes('DEMO dostupan'));
+    assert.ok(!html.includes('Dolazi uskoro'));
+    assert.ok(html.includes(clubLink));
+    assert.ok(!html.includes('{{clubDemoUrl}}'));
+  }
+  assert.match(home, /data-product="club"[\s\S]*?class="inline-link" href="https:\/\/club[.]skorica[.]com\/demo"/);
+  assert.match(home, /data-product="play"[\s\S]*?class="inline-link" href="\/demo"/);
+  assert.ok(demo.includes(playLink));
+  assert.ok(play.includes('href="/demo"'));
+});

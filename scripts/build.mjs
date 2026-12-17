@@ -33,7 +33,7 @@ const productCards = homeProducts.map(product => {
     ...product,
     status: product.status ?? status.label,
     features: product.features.map(feature => `<li>${escapeHtml(feature)}</li>`).join(''),
-    demo: product.key === 'play' ? '<a class="inline-link" href="/demo">Isprobaj besplatni demo</a>' : '',
+    demo: product.key === 'play' ? '<a class="inline-link" href="/demo">Isprobaj besplatni demo</a>' : `<a class="inline-link" href="${clubDemo}">Isprobaj Club DEMO</a>`,
   };
   return productCard.replace(/{{(\w+)}}/g, (_, field) => {
     return ['features', 'demo'].includes(field) ? fields[field] : escapeHtml(fields[field]);
@@ -49,7 +49,8 @@ for (const { file, template, route, title, summary, photo } of pages) {
   const page = (await read(`pages/${template}.html`))
     .replaceAll('{{clubStatus}}', () => escapeHtml(status.label))
     .replaceAll('{{leagueStats}}', () => leagueStats)
-    .replaceAll('{{productCards}}', () => productCards);
+    .replaceAll('{{productCards}}', () => productCards)
+    .replaceAll('{{clubDemoUrl}}', clubDemo);
   const description = escapeHtml(template === 'club' ? `${summary} ${status.searchStatus}` : summary);
   await writeFile(`dist/${file}.html`, `<!DOCTYPE html>
 <html lang="hr">

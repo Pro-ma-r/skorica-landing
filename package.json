@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "playwright test",
-    "test:routes": "node --test scripts/public-routes.test.mjs"
+    "test:routes": "npm run build && node --test scripts/public-routes.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
