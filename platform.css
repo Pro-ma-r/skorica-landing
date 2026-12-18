@@ -54,7 +54,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .demo-button:hover { background: #a83900; color: #fff; }
 .login-button { border: 1px solid #81838a; }
 .login-button:hover { background: #f0f1f4; }
-.demo-mobile, .mobile-menu { display: none; }
+.mobile-menu { display: none; }
 .mobile-menu summary {
   display: grid;
   place-items: center;
@@ -131,8 +131,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   html { scroll-padding-top: 74px; }
   .site-shell, .stitch-section .section-shell, .platform-page footer > div { padding-inline: 16px; }
   .site-logo { width: 120px; }
-  .demo-mobile { display: inline; }
-  .demo-desktop { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
   .stitch-hero .hero-actions { align-items: stretch; flex-direction: column; gap: 8px; }
   .stitch-hero .hero-copy > p { font-size: 16px; line-height: 25px; }
   .stitch-hero .photo-h-01 { --ratio: 8 / 5; }

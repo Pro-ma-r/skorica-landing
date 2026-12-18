@@ -4,7 +4,7 @@
 
 Landing je zaseban statički projekt. Skorica Play komercijalni je naziv postojećeg proizvoda. Club se predstavlja kao samostalan proizvod u razvoju. Pregled se objavljuje s odvojene Git grane.
 
-`/play`, `/club` i `/demo` poslužuju pripadajući lokalni HTML. `/demo` prethodno je bio privremeno preusmjerenje na aplikaciju. Globalna navigacija sada otvara odabir demoa. CTA unutar sadržaja Playa i na aktivnoj kartici odabira vode izravno na potvrđenu adresu `https://app.skorica.com/demo`. Aplikacijski linkovi, prijava i javna natjecanja ostaju na postojećim adresama. Svaka postojeća stabilna javna oznaka natjecanja i oznaka sezone zadržavaju privremeno preusmjerenje na istu putanju u aplikaciji.
+`/play`, `/club` i `/demo` poslužuju pripadajući lokalni HTML. `/demo` prethodno je bio privremeno preusmjerenje na aplikaciju. Gumb DEMO u zaglavlju naslovnice i stranice `/demo` vodi na zajednički odabir. Na stranicama `/play` i `/club` vodi izravno u DEMO pripadajućeg proizvoda. Isto zaglavlje koriste mobilni i stolni prikaz. CTA unutar sadržaja Playa i na aktivnoj kartici odabira vode izravno na potvrđenu adresu `https://app.skorica.com/demo`. Aplikacijski linkovi, prijava i javna natjecanja ostaju na postojećim adresama. Svaka postojeća stabilna javna oznaka natjecanja i oznaka sezone zadržavaju privremeno preusmjerenje na istu putanju u aplikaciji.
 
 ## Provjera sadržaja
 
