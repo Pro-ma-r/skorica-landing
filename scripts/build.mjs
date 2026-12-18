@@ -4,6 +4,13 @@ import { execFileSync } from 'node:child_process';
 
 const origin = 'https://skorica.com';
 const clubDemo = 'https://club.skorica.com/demo';
+const selectionDemo = origin + '/demo';
+const headerDemoByRoute = {
+  '/': selectionDemo,
+  '/play': 'https://app.skorica.com/demo',
+  '/club': clubDemo,
+  '/demo': selectionDemo,
+};
 const status = JSON.parse(await readFile('content/club-status.json', 'utf8'));
 const homeProducts = JSON.parse(await readFile('content/home-products.json', 'utf8'));
 const escapeHtml = text => text.replace(/[&<>"']/g, char => ({
@@ -78,8 +85,7 @@ for (const { file, template, route, title, summary, photo } of pages) {
 </head>
 <body class="platform-page">
 ${header.replaceAll('{{navigation}}', navigation(route))
-      .replace('{{demoUrl}}', route === '/' || route === '/club' ? clubDemo : '/demo')
-      .replace('{{demoLabel}}', route === '/' || route === '/club' ? 'Isprobaj Club DEMO' : 'Isprobaj demo')}
+      .replace('{{demoUrl}}', headerDemoByRoute[route] ?? '/demo')}
 ${page}
 ${footer}
 ${information}

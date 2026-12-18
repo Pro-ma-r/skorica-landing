@@ -57,15 +57,24 @@ test('malformed or deep aliases never become redirects', () => {
   assert.equal(resolve(`/${'a'.repeat(80)}`).type, 'redirect');
 });
 
-test('Club DEMO calls to action are scoped to the home and Club pages', async () => {
-  const homeSource = await readFile(new URL('../pages/home.html', import.meta.url), 'utf8');
-  const header = await readFile(new URL('../partials/header.html', import.meta.url), 'utf8');
-  const build = await readFile(new URL('./build.mjs', import.meta.url), 'utf8');
-  assert.equal((homeSource.match(/href="https:\/\/club[.]skorica[.]com\/demo"/g) ?? []).length, 2);
-  assert.match(header, /href="{{demoUrl}}" class="demo-button"/);
-  assert.ok(build.includes("const clubDemo = 'https://club.skorica.com/demo'"));
-  assert.ok(build.includes("route === '/' || route === '/club' ? clubDemo : '/demo'"));
-  assert.ok(build.includes("product.key === 'play' ? '<a class=\"inline-link\" href=\"/demo\">"));
+test('built headers send DEMO to the destination for each route', async () => {
+  const destinations = {
+    index: 'https://skorica.com/demo',
+    play: 'https://app.skorica.com/demo',
+    club: 'https://club.skorica.com/demo',
+    demo: 'https://skorica.com/demo',
+  };
+  for (const [file, expected] of Object.entries(destinations)) {
+    const html = await readFile(new URL(`../dist/${file}.html`, import.meta.url), 'utf8');
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
+    assert.ok(header, file);
+    const links = [...header.matchAll(/<a href="([^"]+)" class="demo-button">DEMO<\/a>/g)];
+    assert.deepEqual(links.map(match => match[1]), [expected], file);
+    assert.deepEqual([...header.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]).filter(href => href !== expected), [
+      '/', '/', '/play', '/club', '/#reference', '/#kontakt', 'https://app.skorica.com/login',
+      '/', '/play', '/club', '/#reference', '/#kontakt', 'https://app.skorica.com/login',
+    ], file);
+  }
 });
 
 test('built landing pages expose equal product access and direct Club DEMO links', async () => {
@@ -81,6 +90,8 @@ test('built landing pages expose equal product access and direct Club DEMO links
   }
   assert.match(home, /data-product="club"[\s\S]*?class="inline-link" href="https:\/\/club[.]skorica[.]com\/demo"/);
   assert.match(home, /data-product="play"[\s\S]*?class="inline-link" href="\/demo"/);
-  assert.ok(demo.includes(playLink));
-  assert.ok(play.includes('href="/demo"'));
+  const demoContent = demo.split('</header>')[1];
+  assert.ok(demoContent.includes(playLink));
+  assert.ok(demoContent.includes(clubLink));
+  assert.equal(play.split('</header>')[1].split(playLink).length - 1, 2);
 });

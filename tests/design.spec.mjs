@@ -67,15 +67,24 @@ test('navigation, accessibility and demo links distinguish the two products', as
   for (const a of await page.locator('main a').filter({ hasText: /demo/i }).all()) await expect(a).toHaveAttribute('href', demo);
   await expect(page.locator('main a[href="https://app.skorica.com/login"]').first()).toHaveAttribute('href', login);
 
-  await page.locator('header a[href="/demo"]').click();
-  await expect(page).toHaveURL('/demo');
+  const clubDemo = 'https://club.skorica.com/demo';
+  for (const [path, destination] of [
+    ['/', 'https://skorica.com/demo'], ['/play', demo],
+    ['/club', clubDemo], ['/demo', 'https://skorica.com/demo'],
+  ]) {
+    await page.goto(path);
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const link = page.locator('header').getByRole('link', {name:'DEMO', exact:true});
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', destination);
+    }
+  }
   await expect(page.getByRole('heading', {name:'Isprobajte Skoricu'})).toBeVisible();
-  await expect(page.getByRole('link', {name:'Isprobaj besplatni demo'})).toHaveAttribute('href', demo);
-  await expect(page.locator('main article').filter({ hasText:'Skorica Club' }).locator('a[href*="/demo"]')).toHaveCount(0);
-  await page.getByText('Upoznaj Skoricu Club', {exact:true}).click();
-  await expect(page).toHaveURL('/club');
-  await expect(page.locator('main a[href*="demo"], a[href*="/register"], a[href^="https://club.skorica.com"]')).toHaveCount(0);
-  await expect(page.getByText('Dolazi uskoro', {exact:false}).first()).toBeVisible();
+  await expect(page.locator('main article').filter({ hasText:'Skorica Play' }).locator('a[href$="/demo"]')).toHaveAttribute('href', demo);
+  await expect(page.locator('main article').filter({ hasText:'Skorica Club' }).locator('a[href$="/demo"]')).toHaveAttribute('href', clubDemo);
+  await page.goto('/club');
+  await expect(page.locator('main a[href$="/demo"]').first()).toHaveAttribute('href', clubDemo);
 
   await page.setViewportSize({ width:1440, height:900 });
   const navigation = page.getByRole('navigation', {name:'Glavna navigacija'});
@@ -125,7 +134,7 @@ test('photos are unique, Play uses authentic captures and Club status is consist
     expect(copy).not.toMatch(/SaaS|kaos|planirano je|planirane su|buduća izravna/i);
     expect(copy).not.toContain('{{club');
     if (path === '/club') {
-      await expect(page.locator('.club-hero .status-pill')).toHaveText('Dolazi uskoro');
+      await expect(page.locator('.club-hero .status-pill')).toHaveText('DEMO dostupan');
       await expect(page.locator('.club-hero img')).toHaveAttribute('src', /club-administracija/);
       await expect(page.locator('h2.feature-heading svg')).toHaveCount(6);
       await expect(page.locator('#klupska-stranica .club-concept-pair img')).toHaveCount(2);
