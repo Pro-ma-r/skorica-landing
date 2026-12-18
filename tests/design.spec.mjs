@@ -134,7 +134,7 @@ test('photos are unique, Play uses authentic captures and Club status is consist
     expect(copy).not.toMatch(/SaaS|kaos|planirano je|planirane su|buduća izravna/i);
     expect(copy).not.toContain('{{club');
     if (path === '/club') {
-      await expect(page.locator('.club-hero .status-pill')).toHaveText('Dolazi uskoro');
+      await expect(page.locator('.club-hero .status-pill')).toHaveText('DEMO dostupan');
       await expect(page.locator('.club-hero img')).toHaveAttribute('src', /club-administracija/);
       await expect(page.locator('h2.feature-heading svg')).toHaveCount(6);
       await expect(page.locator('#klupska-stranica .club-concept-pair img')).toHaveCount(2);
